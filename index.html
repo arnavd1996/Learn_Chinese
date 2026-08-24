@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9fa">
+  <title>Everyday Chinese · HSK 1–2</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f8f9fa;
+      --card: #ffffff;
+      --text: #5c6166;
+      --strong: #252a30;
+      --muted: #686f76;
+      --line: #d8dde3;
+      --blue: #3199e1;
+      --blue-bright: #399ee6;
+      --blue-soft: #dcecff;
+      --orange: #ffaa33;
+      --orange-soft: #fff3d6;
+      --green: #6cbf43;
+      --green-soft: #edf7e6;
+      --red: #ea6c6d;
+      --shadow: 0 24px 70px rgba(63, 76, 90, .12), 0 2px 8px rgba(63, 76, 90, .06);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 170, 51, .10), transparent 24rem),
+        radial-gradient(circle at 88% 88%, rgba(49, 153, 225, .10), transparent 28rem),
+        var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+
+    button { font: inherit; }
+    button, .study-card { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, .study-card:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(49, 153, 225, .34);
+      outline-offset: 3px;
+    }
+
+    .app {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 3px minmax(0, 1fr) auto;
+    }
+
+    .topbar {
+      min-height: 72px;
+      padding: 12px clamp(14px, 3vw, 38px);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+      background: rgba(248, 249, 250, .86);
+      backdrop-filter: blur(18px);
+      z-index: 4;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: max-content;
+      color: var(--strong);
+      font-weight: 760;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--orange-soft);
+      color: #c97800;
+      font: 800 20px/1 "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      box-shadow: inset 0 0 0 1px rgba(255, 170, 51, .24);
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 720;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .decks {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.66);
+      scrollbar-width: none;
+    }
+    .decks::-webkit-scrollbar { display: none; }
+
+    .deck-button {
+      min-width: max-content;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 720;
+      transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .deck-button:hover { color: var(--strong); }
+    .deck-button.active {
+      color: #176da8;
+      background: var(--blue-soft);
+      box-shadow: inset 0 0 0 1px rgba(49,153,225,.12);
+    }
+    .deck-button[data-deck="phrases"].active {
+      color: #a35f00;
+      background: var(--orange-soft);
+    }
+
+    .actions { display: flex; gap: 6px; }
+    .icon-button, .nav-button, .known-button {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.76);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .14s ease, border-color .14s ease, color .14s ease, background .14s ease;
+    }
+    .icon-button:hover, .nav-button:hover, .known-button:hover {
+      border-color: #b8c0c9;
+      color: var(--strong);
+      background: #fff;
+    }
+    .icon-button:active, .nav-button:active, .known-button:active { transform: scale(.95); }
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 12px;
+    }
+    .icon-button svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .action-label, .touch-only { display: none; }
+    .icon-button.active { color: #176da8; background: var(--blue-soft); border-color: rgba(49,153,225,.28); }
+
+    .progress-track { background: #e9edf1; overflow: hidden; }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--blue-bright));
+      transition: width .3s ease;
+    }
+
+    main {
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(18px, 4vh, 46px) clamp(16px, 5vw, 72px);
+      perspective: 1500px;
+    }
+
+    .study-card {
+      width: min(820px, 88vw);
+      height: min(510px, 62vh);
+      min-height: 310px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: pan-y pinch-zoom;
+      perspective: 1500px;
+      transition: transform .18s ease;
+      will-change: transform;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform .5s cubic-bezier(.2,.72,.22,1);
+    }
+    .study-card.flipped .card-inner { transform: rotateY(180deg); }
+    .study-card.bump .card-inner { animation: bump .22s ease; }
+    @keyframes bump { 50% { transform: translateX(8px); } }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(22px, 5vw, 52px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .face::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -86px;
+      bottom: -96px;
+      border: 24px solid rgba(49,153,225,.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .face.back {
+      transform: rotateY(180deg);
+      border-color: #c7dceb;
+      background: linear-gradient(145deg, #fff 40%, #f3f9fe 100%);
+    }
+    body.phrases .face.back { background: linear-gradient(145deg, #fff 40%, #fff8e9 100%); border-color: #ead9b9; }
+
+    .face-top, .face-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    body.phrases .eyebrow { color: #c97800; }
+    .chapter { color: var(--muted); font-size: 14px; font-weight: 680; }
+
+    .prompt, .answer {
+      position: relative;
+      z-index: 1;
+      align-self: center;
+      justify-self: center;
+      max-width: 100%;
+      text-align: center;
+    }
+    .prompt {
+      color: var(--strong);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      font-size: clamp(64px, 11vw, 128px);
+      font-weight: 650;
+      line-height: 1.16;
+      letter-spacing: .02em;
+      text-wrap: balance;
+    }
+    .prompt.phrase { font-size: clamp(39px, 7vw, 76px); }
+    .prompt.english {
+      max-width: 700px;
+      font-family: inherit;
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 730;
+      letter-spacing: -.035em;
+    }
+
+    .answer-hanzi {
+      color: var(--strong);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      font-size: clamp(42px, 7vw, 82px);
+      font-weight: 650;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    .answer-hanzi.phrase { font-size: clamp(34px, 5.4vw, 62px); }
+    .pinyin {
+      margin-top: 14px;
+      color: var(--blue);
+      font-size: clamp(19px, 2.6vw, 29px);
+      font-weight: 680;
+      letter-spacing: .02em;
+    }
+    body.phrases .pinyin { color: #c97800; }
+    .meaning {
+      width: fit-content;
+      max-width: 620px;
+      margin: 22px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--text);
+      font-size: clamp(19px, 2.5vw, 28px);
+      font-weight: 570;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+    .hint { color: var(--muted); font-size: 14px; font-weight: 680; letter-spacing: .03em; }
+    .key {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 22px;
+      margin-left: 4px;
+      padding: 0 6px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: #fafbfc;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .bottombar {
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 48px minmax(190px, auto) 48px;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 18px max(10px, env(safe-area-inset-bottom));
+    }
+    .nav-button {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+    }
+    .nav-button:disabled { opacity: .35; cursor: not-allowed; }
+    .nav-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .counter { min-width: 76px; text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 720; }
+    .counter strong { color: var(--strong); }
+    .known-button {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 760;
+    }
+    .known-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .known-button.active { color: #477f2c; border-color: #bedcad; background: var(--green-soft); }
+
+    dialog {
+      width: min(510px, calc(100vw - 30px));
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 28px 90px rgba(41, 50, 60, .24);
+    }
+    dialog::backdrop { background: rgba(44, 52, 61, .28); backdrop-filter: blur(4px); }
+    .dialog-body { padding: 26px; }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .dialog-head h2 { margin: 0; color: var(--strong); font-size: 21px; letter-spacing: -.02em; }
+    .close-button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 24px; line-height: 1; }
+    .shortcuts { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; margin: 24px 0; font-size: 15px; line-height: 1.4; }
+    .shortcuts span:nth-child(odd) { color: var(--strong); font-weight: 760; }
+    .source-note { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .source-note a { color: var(--blue); }
+    .primary-button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 760;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 90px;
+      z-index: 10;
+      transform: translate(-50%, 15px);
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 10px 35px rgba(60,70,80,.15);
+      opacity: 0;
+      pointer-events: none;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 760px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        min-height: 112px;
+        padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+      }
+      .brand small, .brand-name { display: none; }
+      .decks { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; justify-content: flex-start; }
+      .deck-button { min-height: 44px; }
+      .actions { grid-column: 2; grid-row: 1; }
+      .icon-button {
+        display: flex;
+        width: auto;
+        min-width: 58px;
+        height: 44px;
+        padding: 0 9px;
+        gap: 5px;
+      }
+      .action-label { display: inline; font-size: 11px; font-weight: 760; }
+      .touch-only { display: inline; }
+      .desktop-hint { display: none; }
+      main {
+        padding: 18px max(14px, env(safe-area-inset-right)) 18px max(14px, env(safe-area-inset-left));
+      }
+      .study-card { width: 100%; height: min(510px, 61vh); }
+      .face { border-radius: 22px; }
+      .hide-mobile { display: none; }
+      .bottombar {
+        min-height: 72px;
+        gap: 9px;
+        grid-template-columns: 44px minmax(180px, auto) 44px;
+        padding-right: max(18px, env(safe-area-inset-right));
+        padding-left: max(18px, env(safe-area-inset-left));
+      }
+      .nav-button { width: 44px; height: 44px; }
+      .status { gap: 7px; }
+      .known-button { min-height: 44px; padding: 0 10px; }
+    }
+
+    @media (max-height: 650px) {
+      .topbar { min-height: 58px; padding-top: 7px; padding-bottom: 7px; }
+      main { padding-top: 10px; padding-bottom: 10px; }
+      .study-card { min-height: 260px; height: 58vh; }
+      .bottombar { min-height: 64px; }
+      .face { padding-top: 20px; padding-bottom: 20px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      .topbar {
+        height: 56px;
+        min-height: 56px;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+      }
+      .brand-mark { width: 36px; height: 36px; border-radius: 10px; font-size: 18px; }
+      .decks {
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: stretch;
+        justify-content: center;
+        padding: 2px;
+      }
+      .deck-button { min-height: 36px; padding: 5px 8px; font-size: 12px; }
+      .actions { grid-row: 1; grid-column: 3; gap: 4px; }
+      .icon-button { width: 40px; min-width: 40px; height: 40px; padding: 0; }
+      .action-label { display: none; }
+      main { padding-top: 7px; padding-bottom: 7px; }
+      .study-card { width: 100%; height: 100%; min-height: 0; }
+      .face { padding: 14px 26px; }
+      .face-bottom { display: none; }
+      .eyebrow, .chapter { font-size: 12px; }
+      .prompt { font-size: clamp(48px, 13vh, 76px); }
+      .prompt.phrase { font-size: clamp(30px, 9vh, 46px); }
+      .prompt.english { font-size: clamp(27px, 8vh, 42px); }
+      .answer-hanzi { font-size: clamp(34px, 10vh, 54px); }
+      .answer-hanzi.phrase { font-size: clamp(28px, 8vh, 44px); }
+      .pinyin { margin-top: 7px; font-size: clamp(17px, 4.8vh, 22px); }
+      .meaning { margin-top: 10px; padding-top: 9px; font-size: clamp(17px, 4.8vh, 22px); }
+      .bottombar { min-height: 52px; padding-top: 4px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+      .nav-button { width: 42px; height: 42px; }
+      .known-button { min-height: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    @media print {
+      body { overflow: visible; background: #fff; }
+      .app { display: block; }
+      .topbar, .progress-track, .bottombar, .toast { display: none; }
+      main { display: block; padding: 0; }
+      .study-card { width: 100%; height: 100vh; page-break-after: always; }
+      .face { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" aria-label="Everyday Chinese HSK 1 and 2">
+        <span class="brand-mark">汉</span>
+        <span class="brand-name">Everyday Chinese<small>HSK 1 · HSK 2</small></span>
+      </div>
+
+      <nav class="decks" aria-label="Choose a deck">
+        <button class="deck-button" data-deck="phrases">Everyday</button>
+        <button class="deck-button active" data-deck="hsk1">HSK 1</button>
+        <button class="deck-button" data-deck="hsk2">HSK 2</button>
+        <button class="deck-button" data-deck="all">All 300</button>
+      </nav>
+
+      <div class="actions">
+        <button class="icon-button" id="directionButton" title="Switch prompt direction (D)" aria-label="Switch prompt direction">
+          <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7l-3 3M6 17l3-3"/></svg>
+          <span class="action-label">Reverse</span>
+        </button>
+        <button class="icon-button" id="shuffleButton" title="Shuffle deck (S)" aria-label="Shuffle deck">
+          <svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M17 4l3 3-3 3M4 17h3c2 0 3.2-1.5 4.3-3M15 7.8C16 7.3 16.7 7 18 7h2M17 14l3 3-3 3"/></svg>
+          <span class="action-label">Shuffle</span>
+        </button>
+        <button class="icon-button" id="helpButton" title="Help (?)" aria-label="Open help">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.35 2.13c-.8.4-1.15.9-1.15 1.87M12 17h.01"/></svg>
+          <span class="action-label">Help</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <main>
+      <section class="study-card" id="studyCard" role="button" tabindex="0" aria-label="Flashcard. Press Space to reveal the answer." aria-live="polite">
+        <div class="card-inner">
+          <article class="face front">
+            <div class="face-top">
+              <span class="eyebrow" id="frontLevel">HSK 1</span>
+              <span class="chapter" id="frontChapter">word 1</span>
+            </div>
+            <div class="prompt" id="prompt" lang="zh-Hans">爱</div>
+            <div class="face-bottom">
+              <span class="hint"><span class="desktop-hint">tap to reveal <span class="key">SPACE</span></span><span class="touch-only">Tap to flip · Swipe ← →</span></span>
+              <span class="hint" id="directionLabel">中 → EN</span>
+            </div>
+          </article>
+
+          <article class="face back">
+            <div class="face-top">
+              <span class="eyebrow" id="backLevel">HSK 1</span>
+              <span class="chapter">answer</span>
+            </div>
+            <div class="answer">
+              <div class="answer-hanzi" id="answerHanzi" lang="zh-Hans">爱</div>
+              <div class="pinyin" id="answerPinyin" lang="zh-Latn-pinyin">ài</div>
+              <div class="meaning" id="answerMeaning">love</div>
+            </div>
+            <div class="face-bottom">
+              <span class="hint"><span class="desktop-hint">tap to hide</span><span class="touch-only">Tap to flip · Swipe ← →</span></span>
+              <span class="hint">keep going →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <button class="nav-button" id="prevButton" aria-label="Previous card">
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="status">
+        <span class="counter" id="counter"><strong>1</strong> / 150</span>
+        <button class="known-button" id="knownButton" aria-pressed="false" title="Mark as known (K)">
+          <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+          <span>Know it</span>
+        </button>
+        <span class="counter hide-mobile" id="mastery">0 known</span>
+      </div>
+      <button class="nav-button" id="nextButton" aria-label="Next card">
+        <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <dialog id="helpDialog">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2>Study, one card at a time</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+      <div class="shortcuts">
+        <span>Space / tap</span><span>reveal the answer</span>
+        <span>← →</span><span>previous / next card</span>
+        <span>K</span><span>mark a word as known</span>
+        <span>D</span><span>Chinese-first / English-first</span>
+        <span>S</span><span>shuffle the current deck</span>
+      </div>
+      <p class="source-note">
+        Classic HSK 2.0 vocabulary: 150 words at HSK 1 + 150 additions at HSK 2. Inspired by pi’s Day Owl palette and the learning style of
+        <a href="https://youtu.be/Gql5mU0OKB8" target="_blank" rel="noreferrer">Conversational Chinese</a>,
+        <a href="https://www.youtube.com/@EverydayChinese" target="_blank" rel="noreferrer">Everyday Chinese</a>, and
+        <a href="https://coffeebreaklanguages.com/coffeebreakchinese/" target="_blank" rel="noreferrer">Coffee Break Chinese</a>.
+        No audio, video, trackers, or external assets.
+      </p>
+    </div>
+  </dialog>
+
+  <dialog id="completeDialog">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2>Deck complete · 完成</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+      <p id="completeMessage">You reached the end of this deck.</p>
+      <button class="primary-button" id="restartButton">Study again</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const parseRows = (text, level, type = "word") => text.trim().split("\n").filter(Boolean).map((row, i) => {
+      const [hanzi, pinyin, english] = row.split("|");
+      return { hanzi, pinyin, english, level, type, naturalIndex: i };
+    });
+
+    const PHRASES = parseRows(`
+你好|nǐ hǎo|hello
+你好吗？|nǐ hǎo ma?|how are you?
+我很好。|wǒ hěn hǎo.|I’m very well.
+你叫什么名字？|nǐ jiào shén me míng zi?|what’s your name?
+我叫…|wǒ jiào…|my name is…
+很高兴认识你。|hěn gāo xìng rèn shi nǐ.|nice to meet you.
+你是哪国人？|nǐ shì nǎ guó rén?|what country are you from?
+我是…人。|wǒ shì…rén.|I’m from…
+你会说英语吗？|nǐ huì shuō Yīng yǔ ma?|can you speak English?
+我会说一点儿汉语。|wǒ huì shuō yì diǎnr Hàn yǔ.|I can speak a little Chinese.
+请再说一次。|qǐng zài shuō yí cì.|please say that again.
+我听不懂。|wǒ tīng bu dǒng.|I don’t understand.
+这是什么？|zhè shì shén me?|what is this?
+这个怎么说？|zhè ge zěn me shuō?|how do you say this?
+多少钱？|duō shao qián?|how much is it?
+太贵了。|tài guì le.|too expensive.
+便宜一点儿，可以吗？|pián yi yì diǎnr, kě yǐ ma?|a little cheaper, okay?
+我要这个。|wǒ yào zhè ge.|I want this one.
+请给我一杯水。|qǐng gěi wǒ yì bēi shuǐ.|please give me a glass of water.
+你想吃什么？|nǐ xiǎng chī shén me?|what would you like to eat?
+这个很好吃。|zhè ge hěn hǎo chī.|this is delicious.
+洗手间在哪儿？|xǐ shǒu jiān zài nǎr?|where is the restroom?
+现在几点？|xiàn zài jǐ diǎn?|what time is it now?
+今天星期几？|jīn tiān xīng qī jǐ?|what day is it today?
+今天几号？|jīn tiān jǐ hào?|what’s today’s date?
+明天天气怎么样？|míng tiān tiān qì zěn me yàng?|how’s tomorrow’s weather?
+你去哪儿？|nǐ qù nǎr?|where are you going?
+我要去学校。|wǒ yào qù xué xiào.|I’m going to school.
+我们一起去吧。|wǒ men yì qǐ qù ba.|let’s go together.
+你怎么去？|nǐ zěn me qù?|how are you going?
+我坐公共汽车去。|wǒ zuò gōng gòng qì chē qù.|I’m going by bus.
+你有时间吗？|nǐ yǒu shí jiān ma?|do you have time?
+我不知道。|wǒ bù zhī dào.|I don’t know.
+没关系。|méi guān xi.|it doesn’t matter.
+对不起。|duì bu qǐ.|sorry.
+谢谢你。|xiè xie nǐ.|thank you.
+不客气。|bú kè qi.|you’re welcome.
+再见。|zài jiàn.|goodbye.
+明天见。|míng tiān jiàn.|see you tomorrow.
+`, 0, "phrase");
+
+    const HSK1 = parseRows(`
+爱|ài|to love
+八|bā|eight
+爸爸|bà ba|informal) father
+杯子|bēi zi|cup
+北京|Běi jīng|Beijing
+本|běn|classifier for books; volume
+不客气|bù kè qi|you're welcome
+不|bù|not; no
+菜|cài|dish (type of food
+茶|chá|tea
+吃|chī|to eat
+出租车|chū zū chē|taxi
+打电话|dǎ diàn huà|to make a telephone call
+大|dà|big
+的|de|possessive / description particle
+点|diǎn|o’clock; a little; point
+电脑|diàn nǎo|computer
+电视|diàn shì|television
+电影|diàn yǐng|movie
+东西|dōng xi|thing; stuff
+都|dōu|all; both
+读|dú|read
+对不起|duì bu qǐ|sorry; excuse me
+多|duō|many
+多少|duō shao|how many; how much
+儿子|ér zi|son
+二|èr|two
+饭馆|fàn guǎn|restaurant
+飞机|fēi jī|airplane
+分钟|fēn zhōng|minute
+高兴|gāo xìng|happy
+个|gè|general classifier
+工作|gōng zuò|to work
+狗|gǒu|dog
+汉语|Hàn yǔ|Chinese language
+好|hǎo|good
+喝|hē|to drink
+和|hé|and; with
+很|hěn|very
+后面|hòu mian|behind; the back
+回|huí|return; time (an occurrence)
+会|huì|can; know how to
+火车站|huǒ chē zhàn|train station
+几|jǐ|how many; a few
+家|jiā|home; family
+叫|jiào|be called; call
+今天|jīn tiān|today
+九|jiǔ|nine
+开|kāi|open; start
+看|kàn|look; watch; read
+看见|kàn jiàn|see
+块|kuài|piece; yuan (informal)
+来|lái|come
+老师|lǎo shī|teacher
+了|le|completed action / change particle
+冷|lěng|cold
+里|lǐ|inside; in
+零|líng|zero
+六|liù|six
+妈妈|mā ma|mama
+吗|ma|question particle
+买|mǎi|to buy
+猫|māo|cat
+没|méi|not have; did not
+没关系|méi guān xi|it doesn't matter
+米饭|mǐ fàn|cooked) rice
+明天|míng tiān|tomorrow
+名字|míng zi|name (of a person or thing
+哪|nǎ|which; where
+那|nà|that
+呢|ne|particle indicating that a previously asked question is to be applied to the preceding word ("What about ...?"
+能|néng|can; be able to
+你|nǐ|you (informal
+年|nián|year
+女儿|nǚ ér|daughter
+朋友|péng you|friend
+漂亮|piào liang|pretty; beautiful
+苹果|píng guǒ|apple
+七|qī|seven
+钱|qián|money
+前面|qián miàn|in front; ahead
+请|qǐng|please; invite
+去|qù|to go
+热|rè|hot
+人|rén|person; people
+认识|rèn shi|know; meet
+日|rì|day; sun
+三|sān|three
+商店|shāng diàn|store
+上|shàng|up; on; go to
+上午|shàng wǔ|morning
+少|shǎo|few; little
+谁|shéi|who
+什么|shén me|what?
+十|shí|ten
+时候|shí hou|time
+是|shì|to be
+书|shū|book
+水|shuǐ|water
+水果|shuǐ guǒ|fruit
+睡觉|shuì jiào|to go to bed
+说话|shuō huà|to speak
+四|sì|four
+岁|suì|years old
+他|tā|he or him
+她|tā|she
+太|tài|too; very
+天气|tiān qì|weather
+听|tīng|listen
+同学|tóng xué|classmate
+喂|wèi|hello (on the phone)
+我|wǒ|I
+我们|wǒ men|we
+五|wǔ|five
+喜欢|xǐ huan|to like
+下|xià|down
+下午|xià wǔ|afternoon
+下雨|xià yǔ|to rain
+先生|xiān sheng|Mr.; husband
+现在|xiàn zài|now
+想|xiǎng|want; think; miss
+小|xiǎo|small
+小姐|xiǎo jie|Miss; young woman
+些|xiē|some
+写|xiě|write
+谢谢|xiè xie|thank you
+星期|xīng qī|week
+学生|xué sheng|student
+学习|xué xí|to learn
+学校|xué xiào|school
+一|yī|one
+衣服|yī fu|clothes
+医生|yī shēng|doctor
+医院|yī yuàn|hospital
+椅子|yǐ zi|chair
+有|yǒu|have; there is
+月|yuè|month; moon
+在|zài|at; in; be doing
+再见|zài jiàn|goodbye
+怎么|zěn me|how
+怎么样|zěn me yàng|how?
+这|zhè|this
+中国|Zhōng guó|China
+中午|zhōng wǔ|noon
+住|zhù|to live
+桌子|zhuō zi|table
+字|zì|written character
+昨天|zuó tiān|yesterday
+坐|zuò|to sit
+做|zuò|do; make
+`, 1);
+
+    const HSK2 = parseRows(`
+吧|ba|suggestion particle
+白|bái|white
+百|bǎi|hundred
+帮助|bāng zhù|help; assist
+报纸|bào zhǐ|newspaper
+比|bǐ|compare; than
+别|bié|don’t; other
+长|cháng|long
+唱歌|chàng gē|sing
+出|chū|go out
+穿|chuān|wear
+船|chuán|a boat
+次|cì|time; occurrence
+从|cóng|from
+错|cuò|wrong; mistake
+打篮球|dǎ lán qiú|play basketball
+大家|dà jiā|everyone
+但是|dàn shì|but
+到|dào|arrive; to
+得|de|complement particle
+得|děi|must; have to
+弟弟|dì di|younger brother
+第一|dì yī|first
+懂|dǒng|understand
+房间|fáng jiān|room
+非常|fēi cháng|very; extremely
+服务员|fú wù yuán|server; attendant
+高|gāo|tall; high
+告诉|gào su|tell
+哥哥|gē ge|older brother
+给|gěi|give; for; to
+公共汽车|gōng gòng qì chē|bus
+公斤|gōng jīn|kilogram (kg
+公司|gōng sī|business) company
+贵|guì|expensive
+还|hái|still; also
+孩子|hái zi|child
+好吃|hǎo chī|tasty
+号|hào|number; date
+黑|hēi|black
+红|hóng|red
+欢迎|huān yíng|to welcome
+还|huán|return; repay
+回答|huí dá|to reply
+机场|jī chǎng|airport
+鸡蛋|jī dàn|chicken) egg
+件|jiàn|classifier for clothes / matters
+教室|jiào shì|classroom
+姐姐|jiě jie|older sister
+介绍|jiè shào|to introduce (sb to sb
+进|jìn|enter
+近|jìn|near
+就|jiù|then; right away; only
+觉得|jué de|to think
+咖啡|kā fēi|coffee
+开始|kāi shǐ|to begin
+考试|kǎo shì|take an exam
+可能|kě néng|may; possible
+可以|kě yǐ|may; can
+课|kè|class; lesson
+快|kuài|fast; soon
+快乐|kuài lè|happy; joyful
+累|lèi|tired
+离|lí|away from; from
+两|liǎng|two (before a classifier)
+路|lù|road; route
+旅游|lǚ yóu|travel
+卖|mài|sell
+慢|màn|slow
+忙|máng|busy
+每|měi|every; each
+妹妹|mèi mei|younger sister
+门|mén|door; classifier
+男人|nán rén|man
+您|nín|you (courteous
+牛奶|niú nǎi|cow's milk
+女人|nǚ rén|woman
+旁边|páng biān|beside; next to
+跑步|pǎo bù|run; jog
+便宜|pián yi|inexpensive; cheap
+票|piào|ticket
+妻子|qī zi|wife
+起床|qǐ chuáng|get up
+千|qiān|thousand
+晴|qíng|sunny; clear
+去年|qù nián|last year
+让|ràng|let; allow
+上班|shàng bān|to go to work
+身体|shēn tǐ|body; health
+生病|shēng bìng|get sick
+生日|shēng rì|birthday
+时间|shí jiān|time
+事情|shì qing|matter; thing
+手表|shǒu biǎo|wristwatch
+手机|shǒu jī|cell phone
+送|sòng|give; send
+所以|suǒ yǐ|so; therefore
+它|tā|it
+踢|tī|to kick
+题|tí|question; exercise
+跳舞|tiào wǔ|dance
+外|wài|outside
+完|wán|finish
+玩|wán|play; have fun
+晚上|wǎn shang|evening
+为|wèi|for; because of
+问|wèn|to ask
+问题|wèn tí|question
+西瓜|xī guā|watermelon
+希望|xī wàng|hope
+洗|xǐ|wash
+向|xiàng|towards
+小时|xiǎo shí|hour
+笑|xiào|laugh; smile
+新|xīn|new
+姓|xìng|family name
+休息|xiū xi|rest
+雪|xuě|snow
+颜色|yán sè|color
+眼睛|yǎn jing|eye; eyes
+羊肉|yáng ròu|mutton
+药|yào|medicine
+要|yào|want; need
+也|yě|also
+已经|yǐ jīng|already
+一起|yī qǐ|together
+意思|yì si|meaning
+阴|yīn|overcast (weather
+因为|yīn wèi|because
+游泳|yóu yǒng|swim
+右边|yòu bian|right side
+鱼|yú|fish
+元|yuán|yuan
+远|yuǎn|far
+运动|yùn dòng|exercise; sports
+再|zài|again
+早上|zǎo shang|early morning
+张|zhāng|classifier for flat objects
+长|zhǎng|grow; older
+丈夫|zhàng fu|husband
+找|zhǎo|look for; give change
+着|zhe|ongoing-state particle
+真|zhēn|really
+正在|zhèng zài|currently; in progress
+知道|zhī dào|know
+准备|zhǔn bèi|prepare
+自行车|zì xíng chē|bicycle
+走|zǒu|walk; leave
+最|zuì|most
+左边|zuǒ bian|left
+`, 2);
+
+    const DECKS = {
+      phrases: () => PHRASES.slice(),
+      hsk1: () => HSK1.slice(),
+      hsk2: () => HSK2.slice(),
+      all: () => [...HSK1, ...HSK2]
+    };
+
+    const els = {
+      card: document.querySelector("#studyCard"), prompt: document.querySelector("#prompt"),
+      frontLevel: document.querySelector("#frontLevel"), backLevel: document.querySelector("#backLevel"),
+      frontChapter: document.querySelector("#frontChapter"), answerHanzi: document.querySelector("#answerHanzi"),
+      answerPinyin: document.querySelector("#answerPinyin"), answerMeaning: document.querySelector("#answerMeaning"),
+      directionLabel: document.querySelector("#directionLabel"), counter: document.querySelector("#counter"),
+      mastery: document.querySelector("#mastery"), progress: document.querySelector("#progressFill"),
+      known: document.querySelector("#knownButton"), prev: document.querySelector("#prevButton"),
+      next: document.querySelector("#nextButton"), direction: document.querySelector("#directionButton"),
+      shuffle: document.querySelector("#shuffleButton"), help: document.querySelector("#helpButton"),
+      helpDialog: document.querySelector("#helpDialog"), completeDialog: document.querySelector("#completeDialog"),
+      completeMessage: document.querySelector("#completeMessage"), restart: document.querySelector("#restartButton"),
+      toast: document.querySelector("#toast")
+    };
+
+    let known = new Set(JSON.parse(localStorage.getItem("hsk-known-v1") || "[]"));
+    let state = { deck: "hsk1", cards: [], index: 0, flipped: false, englishFirst: false, shuffled: false };
+    let toastTimer;
+
+    const cardKey = card => `${card.type}:${card.level}:${card.hanzi}:${card.pinyin}`;
+    const labelFor = card => card.type === "phrase" ? "Everyday phrase" : `HSK ${card.level}`;
+    const deckName = key => ({ phrases: "Everyday", hsk1: "HSK 1", hsk2: "HSK 2 additions", all: "HSK 1–2" })[key];
+
+    function render() {
+      const card = state.cards[state.index];
+      const label = labelFor(card);
+      const phrase = card.type === "phrase";
+      const isKnown = known.has(cardKey(card));
+
+      document.body.classList.toggle("phrases", phrase);
+      els.card.classList.toggle("flipped", state.flipped);
+      els.frontLevel.textContent = label;
+      els.backLevel.textContent = label;
+      els.frontChapter.textContent = phrase ? `phrase ${state.index + 1}` : `word ${state.index + 1}`;
+      els.prompt.textContent = state.englishFirst ? card.english : card.hanzi;
+      els.prompt.lang = state.englishFirst ? "en" : "zh-Hans";
+      els.prompt.className = `prompt${phrase && !state.englishFirst ? " phrase" : ""}${state.englishFirst ? " english" : ""}`;
+      els.answerHanzi.textContent = card.hanzi;
+      els.answerHanzi.className = `answer-hanzi${phrase ? " phrase" : ""}`;
+      els.answerPinyin.textContent = card.pinyin;
+      els.answerMeaning.textContent = card.english;
+      els.directionLabel.textContent = state.englishFirst ? "EN → 中" : "中 → EN";
+      els.direction.classList.toggle("active", state.englishFirst);
+      els.shuffle.classList.toggle("active", state.shuffled);
+      els.counter.innerHTML = `<strong>${state.index + 1}</strong> / ${state.cards.length}`;
+      const mastered = state.cards.filter(item => known.has(cardKey(item))).length;
+      els.mastery.textContent = `${mastered} known`;
+      els.known.classList.toggle("active", isKnown);
+      els.known.setAttribute("aria-pressed", String(isKnown));
+      els.known.querySelector("span").textContent = isKnown ? "Known" : "Know it";
+      els.progress.style.width = `${((state.index + 1) / state.cards.length) * 100}%`;
+      els.prev.disabled = state.index === 0;
+      els.next.disabled = state.index === state.cards.length - 1;
+      document.querySelectorAll(".deck-button").forEach(button => button.classList.toggle("active", button.dataset.deck === state.deck));
+      history.replaceState(null, "", `#${state.deck}/${state.index + 1}`);
+    }
+
+    function chooseDeck(deck, requestedIndex = 0) {
+      state.deck = deck;
+      state.cards = DECKS[deck]();
+      state.index = Math.min(Math.max(0, requestedIndex), state.cards.length - 1);
+      state.flipped = false;
+      state.shuffled = false;
+      render();
+    }
+
+    function flip() {
+      state.flipped = !state.flipped;
+      els.card.classList.toggle("flipped", state.flipped);
+    }
+
+    function move(delta) {
+      const nextIndex = state.index + delta;
+      if (nextIndex < 0) return bump();
+      if (nextIndex >= state.cards.length) {
+        els.completeMessage.textContent = `${deckName(state.deck)} complete · ${state.cards.filter(card => known.has(cardKey(card))).length} marked known.`;
+        els.completeDialog.showModal();
+        return bump();
+      }
+      state.index = nextIndex;
+      state.flipped = false;
+      render();
+    }
+
+    function bump() {
+      els.card.classList.remove("bump");
+      requestAnimationFrame(() => els.card.classList.add("bump"));
+    }
+
+    function toggleKnown() {
+      const key = cardKey(state.cards[state.index]);
+      known.has(key) ? known.delete(key) : known.add(key);
+      localStorage.setItem("hsk-known-v1", JSON.stringify([...known]));
+      render();
+    }
+
+    function shuffleDeck() {
+      for (let i = state.cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
+      }
+      state.index = 0;
+      state.flipped = false;
+      state.shuffled = true;
+      render();
+      showToast("Deck shuffled");
+    }
+
+    function switchDirection() {
+      state.englishFirst = !state.englishFirst;
+      state.flipped = false;
+      render();
+      showToast(state.englishFirst ? "English → Chinese" : "Chinese → English");
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 1500);
+    }
+
+    document.querySelectorAll(".deck-button").forEach(button => button.addEventListener("click", () => chooseDeck(button.dataset.deck)));
+    els.card.addEventListener("click", () => { if (!suppressCardClick) flip(); });
+    els.card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); }
+    });
+    els.prev.addEventListener("click", () => move(-1));
+    els.next.addEventListener("click", () => move(1));
+    els.known.addEventListener("click", toggleKnown);
+    els.shuffle.addEventListener("click", shuffleDeck);
+    els.direction.addEventListener("click", switchDirection);
+    els.help.addEventListener("click", () => els.helpDialog.showModal());
+    els.restart.addEventListener("click", () => { els.completeDialog.close(); chooseDeck(state.deck); });
+    document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
+    document.querySelectorAll("dialog").forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
+
+    document.addEventListener("keydown", event => {
+      if (document.querySelector("dialog[open]") || event.target.matches("button, a")) return;
+      if (event.key === "ArrowRight") move(1);
+      else if (event.key === "ArrowLeft") move(-1);
+      else if (event.key.toLowerCase() === "k") toggleKnown();
+      else if (event.key.toLowerCase() === "s") shuffleDeck();
+      else if (event.key.toLowerCase() === "d") switchDirection();
+      else if (event.key === "?") els.helpDialog.showModal();
+    });
+
+    let pointerStart = null;
+    let suppressCardClick = false;
+    const resetDrag = () => { els.card.style.transform = ""; };
+
+    els.card.addEventListener("pointerdown", event => {
+      pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+      if (event.pointerType !== "touch") els.card.setPointerCapture?.(event.pointerId);
+    });
+    els.card.addEventListener("pointermove", event => {
+      if (!pointerStart || event.pointerId !== pointerStart.id) return;
+      const dx = event.clientX - pointerStart.x;
+      const dy = event.clientY - pointerStart.y;
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        const offset = Math.max(-34, Math.min(34, dx * .18));
+        els.card.style.transform = `translateX(${offset}px)`;
+      }
+    });
+    els.card.addEventListener("pointerup", event => {
+      if (!pointerStart || event.pointerId !== pointerStart.id) return;
+      const dx = event.clientX - pointerStart.x;
+      const dy = event.clientY - pointerStart.y;
+      pointerStart = null;
+      resetDrag();
+      const dragged = Math.abs(dx) > 10 || Math.abs(dy) > 10;
+      const swiped = Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25;
+      if (dragged) suppressCardClick = true;
+      if (swiped) dx < 0 ? move(1) : move(-1);
+      if (dragged) setTimeout(() => { suppressCardClick = false; }, 0);
+    });
+    els.card.addEventListener("pointercancel", () => {
+      pointerStart = null;
+      suppressCardClick = false;
+      resetDrag();
+    });
+
+    const hashMatch = location.hash.match(/^#(phrases|hsk1|hsk2|all)\/(\d+)$/);
+    chooseDeck(hashMatch?.[1] || "hsk1", hashMatch ? Number(hashMatch[2]) - 1 : 0);
+  </script>
+</body>
+</html>
