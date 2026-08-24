@@ -4,7 +4,7 @@ Open **`index.html`** in any modern browser. It is a self-contained, offline fla
 
 ## Decks
 
-- **Everyday:** 39 practical conversation phrases
+- **Everyday:** 128 HSK-aligned phrases across 16 practical topics
 - **HSK 1:** 150 classic HSK 2.0 words
 - **HSK 2:** 150 additional classic HSK 2.0 entries
 - **All 300:** both vocabulary levels

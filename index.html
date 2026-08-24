@@ -562,7 +562,7 @@
           <article class="face back">
             <div class="face-top">
               <span class="eyebrow" id="backLevel">HSK 1</span>
-              <span class="chapter">answer</span>
+              <span class="chapter" id="backChapter">answer</span>
             </div>
             <div class="answer">
               <div class="answer-hanzi" id="answerHanzi" lang="zh-Hans">爱</div>
@@ -607,7 +607,7 @@
         <span>S</span><span>shuffle the current deck</span>
       </div>
       <p class="source-note">
-        Classic HSK 2.0 vocabulary: 150 words at HSK 1 + 150 additions at HSK 2. Inspired by pi’s Day Owl palette and the learning style of
+        Classic HSK 2.0 vocabulary: 150 words at HSK 1 + 150 additions at HSK 2. The Everyday deck adds 128 HSK-aligned phrases across 16 practical topics. Inspired by pi’s Day Owl palette and the learning style of
         <a href="https://youtu.be/Gql5mU0OKB8" target="_blank" rel="noreferrer">Conversational Chinese</a>,
         <a href="https://www.youtube.com/@EverydayChinese" target="_blank" rel="noreferrer">Everyday Chinese</a>, and
         <a href="https://coffeebreaklanguages.com/coffeebreakchinese/" target="_blank" rel="noreferrer">Coffee Break Chinese</a>.
@@ -628,50 +628,139 @@
 
   <script>
     const parseRows = (text, level, type = "word") => text.trim().split("\n").filter(Boolean).map((row, i) => {
-      const [hanzi, pinyin, english] = row.split("|");
-      return { hanzi, pinyin, english, level, type, naturalIndex: i };
+      const [hanzi, pinyin, english, topic] = row.split("|");
+      return { hanzi, pinyin, english, topic, level, type, naturalIndex: i };
     });
 
     const PHRASES = parseRows(`
-你好|nǐ hǎo|hello
-你好吗？|nǐ hǎo ma?|how are you?
-我很好。|wǒ hěn hǎo.|I’m very well.
-你叫什么名字？|nǐ jiào shén me míng zi?|what’s your name?
-我叫…|wǒ jiào…|my name is…
-很高兴认识你。|hěn gāo xìng rèn shi nǐ.|nice to meet you.
-你是哪国人？|nǐ shì nǎ guó rén?|what country are you from?
-我是…人。|wǒ shì…rén.|I’m from…
-你会说英语吗？|nǐ huì shuō Yīng yǔ ma?|can you speak English?
-我会说一点儿汉语。|wǒ huì shuō yì diǎnr Hàn yǔ.|I can speak a little Chinese.
-请再说一次。|qǐng zài shuō yí cì.|please say that again.
-我听不懂。|wǒ tīng bu dǒng.|I don’t understand.
-这是什么？|zhè shì shén me?|what is this?
-这个怎么说？|zhè ge zěn me shuō?|how do you say this?
-多少钱？|duō shao qián?|how much is it?
-太贵了。|tài guì le.|too expensive.
-便宜一点儿，可以吗？|pián yi yì diǎnr, kě yǐ ma?|a little cheaper, okay?
-我要这个。|wǒ yào zhè ge.|I want this one.
-请给我一杯水。|qǐng gěi wǒ yì bēi shuǐ.|please give me a glass of water.
-你想吃什么？|nǐ xiǎng chī shén me?|what would you like to eat?
-这个很好吃。|zhè ge hěn hǎo chī.|this is delicious.
-洗手间在哪儿？|xǐ shǒu jiān zài nǎr?|where is the restroom?
-现在几点？|xiàn zài jǐ diǎn?|what time is it now?
-今天星期几？|jīn tiān xīng qī jǐ?|what day is it today?
-今天几号？|jīn tiān jǐ hào?|what’s today’s date?
-明天天气怎么样？|míng tiān tiān qì zěn me yàng?|how’s tomorrow’s weather?
-你去哪儿？|nǐ qù nǎr?|where are you going?
-我要去学校。|wǒ yào qù xué xiào.|I’m going to school.
-我们一起去吧。|wǒ men yì qǐ qù ba.|let’s go together.
-你怎么去？|nǐ zěn me qù?|how are you going?
-我坐公共汽车去。|wǒ zuò gōng gòng qì chē qù.|I’m going by bus.
-你有时间吗？|nǐ yǒu shí jiān ma?|do you have time?
-我不知道。|wǒ bù zhī dào.|I don’t know.
-没关系。|méi guān xi.|it doesn’t matter.
-对不起。|duì bu qǐ.|sorry.
-谢谢你。|xiè xie nǐ.|thank you.
-不客气。|bú kè qi.|you’re welcome.
-再见。|zài jiàn.|goodbye.
-明天见。|míng tiān jiàn.|see you tomorrow.
+你好！|nǐ hǎo!|hello!|Greetings
+你好吗？|nǐ hǎo ma?|how are you?|Greetings
+我很好，谢谢。|wǒ hěn hǎo, xiè xie.|I’m well, thank you.|Greetings
+早上好！|zǎo shang hǎo!|good morning!|Greetings
+晚上好！|wǎn shang hǎo!|good evening!|Greetings
+对不起。|duì bu qǐ.|sorry.|Greetings
+没关系。|méi guān xi.|it doesn’t matter.|Greetings
+再见！|zài jiàn!|goodbye!|Greetings
+你叫什么名字？|nǐ jiào shén me míng zi?|what’s your name?|Introductions
+我叫…|wǒ jiào…|my name is…|Introductions
+你姓什么？|nǐ xìng shén me?|what’s your family name?|Introductions
+我姓王。|wǒ xìng Wáng.|my family name is Wang.|Introductions
+很高兴认识你。|hěn gāo xìng rèn shi nǐ.|nice to meet you.|Introductions
+你是哪国人？|nǐ shì nǎ guó rén?|what country are you from?|Introductions
+我是…人。|wǒ shì…rén.|I’m from…|Introductions
+你住在哪儿？|nǐ zhù zài nǎr?|where do you live?|Introductions
+你家有几个人？|nǐ jiā yǒu jǐ ge rén?|how many people are in your family?|Family
+我家有四个人。|wǒ jiā yǒu sì ge rén.|there are four people in my family.|Family
+这是我爸爸。|zhè shì wǒ bà ba.|this is my dad.|Family
+那是我妈妈。|nà shì wǒ mā ma.|that is my mom.|Family
+你有哥哥吗？|nǐ yǒu gē ge ma?|do you have an older brother?|Family
+我有一个姐姐。|wǒ yǒu yí ge jiě jie.|I have an older sister.|Family
+他是我朋友。|tā shì wǒ péng you.|he is my friend.|Family
+你女儿几岁了？|nǐ nǚ ér jǐ suì le?|how old is your daughter?|Family
+你会说汉语吗？|nǐ huì shuō Hàn yǔ ma?|can you speak Chinese?|Language
+我会说一点儿汉语。|wǒ huì shuō yì diǎnr Hàn yǔ.|I can speak a little Chinese.|Language
+请再说一次。|qǐng zài shuō yí cì.|please say that again.|Language
+我听不懂。|wǒ tīng bu dǒng.|I don’t understand.|Language
+这个怎么说？|zhè ge zěn me shuō?|how do you say this?|Language
+这是什么意思？|zhè shì shén me yì si?|what does this mean?|Language
+请写你的名字。|qǐng xiě nǐ de míng zi.|please write your name.|Language
+我在学习汉语。|wǒ zài xué xí Hàn yǔ.|I’m studying Chinese.|Language
+现在几点？|xiàn zài jǐ diǎn?|what time is it now?|Time & dates
+现在三点。|xiàn zài sān diǎn.|it’s three o’clock.|Time & dates
+你几点起床？|nǐ jǐ diǎn qǐ chuáng?|what time do you get up?|Time & dates
+我七点起床。|wǒ qī diǎn qǐ chuáng.|I get up at seven.|Time & dates
+今天星期几？|jīn tiān xīng qī jǐ?|what day is it today?|Time & dates
+今天星期一。|jīn tiān xīng qī yī.|today is Monday.|Time & dates
+今天几号？|jīn tiān jǐ hào?|what’s today’s date?|Time & dates
+今天是五月八号。|jīn tiān shì wǔ yuè bā hào.|today is May 8th.|Time & dates
+今天天气怎么样？|jīn tiān tiān qì zěn me yàng?|how’s the weather today?|Weather
+今天天气很好。|jīn tiān tiān qì hěn hǎo.|the weather is nice today.|Weather
+明天会下雨吗？|míng tiān huì xià yǔ ma?|will it rain tomorrow?|Weather
+明天可能下雨。|míng tiān kě néng xià yǔ.|it might rain tomorrow.|Weather
+今天很热。|jīn tiān hěn rè.|it’s hot today.|Weather
+昨天很冷。|zuó tiān hěn lěng.|it was cold yesterday.|Weather
+外面在下雪。|wài mian zài xià xuě.|it’s snowing outside.|Weather
+今天是晴天。|jīn tiān shì qíng tiān.|it’s sunny today.|Weather
+我早上六点起床。|wǒ zǎo shang liù diǎn qǐ chuáng.|I get up at six in the morning.|Daily routine
+我上午去上班。|wǒ shàng wǔ qù shàng bān.|I go to work in the morning.|Daily routine
+他正在工作。|tā zhèng zài gōng zuò.|he is working right now.|Daily routine
+我中午吃米饭。|wǒ zhōng wǔ chī mǐ fàn.|I eat rice at noon.|Daily routine
+我下午回家。|wǒ xià wǔ huí jiā.|I go home in the afternoon.|Daily routine
+我晚上看电视。|wǒ wǎn shang kàn diàn shì.|I watch TV in the evening.|Daily routine
+她在打电话。|tā zài dǎ diàn huà.|she is making a phone call.|Daily routine
+我每天学习两个小时。|wǒ měi tiān xué xí liǎng ge xiǎo shí.|I study for two hours every day.|Daily routine
+你想吃什么？|nǐ xiǎng chī shén me?|what would you like to eat?|Food & drink
+我想吃米饭。|wǒ xiǎng chī mǐ fàn.|I’d like to eat rice.|Food & drink
+你想喝什么？|nǐ xiǎng hē shén me?|what would you like to drink?|Food & drink
+我想喝茶。|wǒ xiǎng hē chá.|I’d like tea.|Food & drink
+请给我一杯水。|qǐng gěi wǒ yì bēi shuǐ.|please give me a glass of water.|Food & drink
+这个菜很好吃。|zhè ge cài hěn hǎo chī.|this dish is delicious.|Food & drink
+我不吃羊肉。|wǒ bù chī yáng ròu.|I don’t eat lamb.|Food & drink
+你喜欢吃鱼吗？|nǐ xǐ huan chī yú ma?|do you like eating fish?|Food & drink
+这个多少钱？|zhè ge duō shao qián?|how much is this?|Shopping
+这个十元。|zhè ge shí yuán.|this is ten yuan.|Shopping
+太贵了。|tài guì le.|that’s too expensive.|Shopping
+那个很便宜。|nà ge hěn pián yi.|that one is inexpensive.|Shopping
+我想买这件衣服。|wǒ xiǎng mǎi zhè jiàn yī fu.|I want to buy this item of clothing.|Shopping
+可以便宜一点儿吗？|kě yǐ pián yi yì diǎnr ma?|can it be a little cheaper?|Shopping
+请找我十块钱。|qǐng zhǎo wǒ shí kuài qián.|please give me ten yuan change.|Shopping
+我不要这个。|wǒ bú yào zhè ge.|I don’t want this one.|Shopping
+洗手间在哪儿？|xǐ shǒu jiān zài nǎr?|where is the restroom?|Places
+商店在哪儿？|shāng diàn zài nǎr?|where is the shop?|Places
+商店在学校旁边。|shāng diàn zài xué xiào páng biān.|the shop is next to the school.|Places
+医院离这儿远吗？|yī yuàn lí zhèr yuǎn ma?|is the hospital far from here?|Places
+医院离这儿很近。|yī yuàn lí zhèr hěn jìn.|the hospital is close to here.|Places
+书在桌子上。|shū zài zhuō zi shàng.|the book is on the table.|Places
+猫在椅子下面。|māo zài yǐ zi xià mian.|the cat is under the chair.|Places
+前面是火车站。|qián mian shì huǒ chē zhàn.|the train station is ahead.|Places
+你怎么去学校？|nǐ zěn me qù xué xiào?|how do you go to school?|Transport
+我坐公共汽车去。|wǒ zuò gōng gòng qì chē qù.|I go by bus.|Transport
+我坐出租车去。|wǒ zuò chū zū chē qù.|I go by taxi.|Transport
+我们坐火车去北京。|wǒ men zuò huǒ chē qù Běi jīng.|we’re taking the train to Beijing.|Transport
+飞机几点到？|fēi jī jǐ diǎn dào?|what time does the plane arrive?|Transport
+你什么时候到机场？|nǐ shén me shí hou dào jī chǎng?|when will you arrive at the airport?|Transport
+我想去中国旅游。|wǒ xiǎng qù Zhōng guó lǚ yóu.|I want to travel in China.|Transport
+请给我一张票。|qǐng gěi wǒ yì zhāng piào.|please give me one ticket.|Transport
+你在哪儿工作？|nǐ zài nǎr gōng zuò?|where do you work?|Work & school
+我在公司工作。|wǒ zài gōng sī gōng zuò.|I work at a company.|Work & school
+你几点上班？|nǐ jǐ diǎn shàng bān?|what time do you start work?|Work & school
+我八点上班。|wǒ bā diǎn shàng bān.|I start work at eight.|Work & school
+他是医生。|tā shì yī shēng.|he is a doctor.|Work & school
+她是老师。|tā shì lǎo shī.|she is a teacher.|Work & school
+学生都在教室里。|xué sheng dōu zài jiào shì lǐ.|the students are all in the classroom.|Work & school
+考试什么时候开始？|kǎo shì shén me shí hou kāi shǐ?|when does the exam begin?|Work & school
+你怎么了？|nǐ zěn me le?|what’s wrong?|Health
+我生病了。|wǒ shēng bìng le.|I’m sick.|Health
+你身体怎么样？|nǐ shēn tǐ zěn me yàng?|how is your health?|Health
+我身体很好。|wǒ shēn tǐ hěn hǎo.|I’m in good health.|Health
+我有点儿累。|wǒ yǒu diǎnr lèi.|I’m a little tired.|Health
+我想休息一下。|wǒ xiǎng xiū xi yí xià.|I’d like to rest a little.|Health
+你吃药了吗？|nǐ chī yào le ma?|did you take your medicine?|Health
+多喝水。|duō hē shuǐ.|drink plenty of water.|Health
+你喜欢做什么？|nǐ xǐ huan zuò shén me?|what do you like to do?|Leisure
+我喜欢看电影。|wǒ xǐ huan kàn diàn yǐng.|I like watching movies.|Leisure
+他喜欢踢足球。|tā xǐ huan tī zú qiú.|he likes playing soccer.|Leisure
+她喜欢跳舞。|tā xǐ huan tiào wǔ.|she likes dancing.|Leisure
+我们一起去游泳吧。|wǒ men yì qǐ qù yóu yǒng ba.|let’s go swimming together.|Leisure
+你会打篮球吗？|nǐ huì dǎ lán qiú ma?|can you play basketball?|Leisure
+我每天跑步。|wǒ měi tiān pǎo bù.|I run every day.|Leisure
+我喜欢运动。|wǒ xǐ huan yùn dòng.|I like exercise.|Leisure
+你觉得怎么样？|nǐ jué de zěn me yàng?|what do you think?|Opinions & plans
+我觉得很好。|wǒ jué de hěn hǎo.|I think it’s very good.|Opinions & plans
+这个比那个贵。|zhè ge bǐ nà ge guì.|this one is more expensive than that one.|Opinions & plans
+今天比昨天热。|jīn tiān bǐ zuó tiān rè.|today is hotter than yesterday.|Opinions & plans
+他比我高。|tā bǐ wǒ gāo.|he is taller than me.|Opinions & plans
+这个最漂亮。|zhè ge zuì piào liang.|this one is the prettiest.|Opinions & plans
+你明天做什么？|nǐ míng tiān zuò shén me?|what are you doing tomorrow?|Opinions & plans
+我准备去北京。|wǒ zhǔn bèi qù Běi jīng.|I’m preparing to go to Beijing.|Opinions & plans
+谢谢你。|xiè xie nǐ.|thank you.|Social
+不客气。|bú kè qi.|you’re welcome.|Social
+请坐。|qǐng zuò.|please sit down.|Social
+欢迎你来中国。|huān yíng nǐ lái Zhōng guó.|welcome to China.|Social
+生日快乐！|shēng rì kuài lè!|happy birthday!|Social
+你可以帮助我吗？|nǐ kě yǐ bāng zhù wǒ ma?|can you help me?|Social
+我们一起去吧。|wǒ men yì qǐ qù ba.|let’s go together.|Social
+明天见！|míng tiān jiàn!|see you tomorrow!|Social
 `, 0, "phrase");
 
     const HSK1 = parseRows(`
@@ -990,7 +1079,8 @@
     const els = {
       card: document.querySelector("#studyCard"), prompt: document.querySelector("#prompt"),
       frontLevel: document.querySelector("#frontLevel"), backLevel: document.querySelector("#backLevel"),
-      frontChapter: document.querySelector("#frontChapter"), answerHanzi: document.querySelector("#answerHanzi"),
+      frontChapter: document.querySelector("#frontChapter"), backChapter: document.querySelector("#backChapter"),
+      answerHanzi: document.querySelector("#answerHanzi"),
       answerPinyin: document.querySelector("#answerPinyin"), answerMeaning: document.querySelector("#answerMeaning"),
       directionLabel: document.querySelector("#directionLabel"), counter: document.querySelector("#counter"),
       mastery: document.querySelector("#mastery"), progress: document.querySelector("#progressFill"),
@@ -1020,7 +1110,8 @@
       els.card.classList.toggle("flipped", state.flipped);
       els.frontLevel.textContent = label;
       els.backLevel.textContent = label;
-      els.frontChapter.textContent = phrase ? `phrase ${state.index + 1}` : `word ${state.index + 1}`;
+      els.frontChapter.textContent = phrase ? card.topic : `word ${state.index + 1}`;
+      els.backChapter.textContent = phrase ? card.topic : "answer";
       els.prompt.textContent = state.englishFirst ? card.english : card.hanzi;
       els.prompt.lang = state.englishFirst ? "en" : "zh-Hans";
       els.prompt.className = `prompt${phrase && !state.englishFirst ? " phrase" : ""}${state.englishFirst ? " english" : ""}`;
