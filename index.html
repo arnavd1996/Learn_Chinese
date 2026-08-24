@@ -9,7 +9,7 @@
     (() => {
       try {
         const saved = localStorage.getItem("hsk-theme");
-        const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const theme = saved || "light";
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#011627" : "#f8f9fa";
       } catch { /* Keep the light theme when storage is unavailable. */ }
