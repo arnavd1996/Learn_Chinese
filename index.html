@@ -511,7 +511,7 @@
     }
   </style>
 </head>
-<body>
+<body class="phrases">
   <div class="app">
     <header class="topbar">
       <div class="brand" aria-label="Everyday Chinese HSK 1 and 2">
@@ -520,8 +520,8 @@
       </div>
 
       <nav class="decks" aria-label="Choose a deck">
-        <button class="deck-button" data-deck="phrases">Everyday</button>
-        <button class="deck-button active" data-deck="hsk1">HSK 1</button>
+        <button class="deck-button active" data-deck="phrases">Everyday</button>
+        <button class="deck-button" data-deck="hsk1">HSK 1</button>
         <button class="deck-button" data-deck="hsk2">HSK 2</button>
         <button class="deck-button" data-deck="all">All 300</button>
       </nav>
@@ -531,7 +531,7 @@
           <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7l-3 3M6 17l3-3"/></svg>
           <span class="action-label">Reverse</span>
         </button>
-        <button class="icon-button" id="shuffleButton" title="Shuffle deck (S)" aria-label="Shuffle deck">
+        <button class="icon-button active" id="shuffleButton" title="Reshuffle deck (S)" aria-label="Reshuffle deck">
           <svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M17 4l3 3-3 3M4 17h3c2 0 3.2-1.5 4.3-3M15 7.8C16 7.3 16.7 7 18 7h2M17 14l3 3-3 3"/></svg>
           <span class="action-label">Shuffle</span>
         </button>
@@ -549,10 +549,10 @@
         <div class="card-inner">
           <article class="face front">
             <div class="face-top">
-              <span class="eyebrow" id="frontLevel">HSK 1</span>
-              <span class="chapter" id="frontChapter">word 1</span>
+              <span class="eyebrow" id="frontLevel">Everyday phrase</span>
+              <span class="chapter" id="frontChapter">Greetings</span>
             </div>
-            <div class="prompt" id="prompt" lang="zh-Hans">爱</div>
+            <div class="prompt phrase" id="prompt" lang="zh-Hans">你好！</div>
             <div class="face-bottom">
               <span class="hint"><span class="desktop-hint">tap to reveal <span class="key">SPACE</span></span><span class="touch-only">Tap to flip · Swipe ← →</span></span>
               <span class="hint" id="directionLabel">中 → EN</span>
@@ -561,13 +561,13 @@
 
           <article class="face back">
             <div class="face-top">
-              <span class="eyebrow" id="backLevel">HSK 1</span>
-              <span class="chapter" id="backChapter">answer</span>
+              <span class="eyebrow" id="backLevel">Everyday phrase</span>
+              <span class="chapter" id="backChapter">Greetings</span>
             </div>
             <div class="answer">
-              <div class="answer-hanzi" id="answerHanzi" lang="zh-Hans">爱</div>
-              <div class="pinyin" id="answerPinyin" lang="zh-Latn-pinyin">ài</div>
-              <div class="meaning" id="answerMeaning">love</div>
+              <div class="answer-hanzi phrase" id="answerHanzi" lang="zh-Hans">你好！</div>
+              <div class="pinyin" id="answerPinyin" lang="zh-Latn-pinyin">nǐ hǎo!</div>
+              <div class="meaning" id="answerMeaning">hello!</div>
             </div>
             <div class="face-bottom">
               <span class="hint"><span class="desktop-hint">tap to hide</span><span class="touch-only">Tap to flip · Swipe ← →</span></span>
@@ -583,7 +583,7 @@
         <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
       </button>
       <div class="status">
-        <span class="counter" id="counter"><strong>1</strong> / 150</span>
+        <span class="counter" id="counter"><strong>1</strong> / 128</span>
         <button class="known-button" id="knownButton" aria-pressed="false" title="Mark as known (K)">
           <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
           <span>Know it</span>
@@ -1069,11 +1069,28 @@
 左边|zuǒ bian|left
 `, 2);
 
+    const randomize = cards => {
+      const copy = cards.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    // Each deck gets a fresh random order on every page load.
+    const deckOrders = {
+      phrases: randomize(PHRASES),
+      hsk1: randomize(HSK1),
+      hsk2: randomize(HSK2),
+      all: randomize([...HSK1, ...HSK2])
+    };
+
     const DECKS = {
-      phrases: () => PHRASES.slice(),
-      hsk1: () => HSK1.slice(),
-      hsk2: () => HSK2.slice(),
-      all: () => [...HSK1, ...HSK2]
+      phrases: () => deckOrders.phrases.slice(),
+      hsk1: () => deckOrders.hsk1.slice(),
+      hsk2: () => deckOrders.hsk2.slice(),
+      all: () => deckOrders.all.slice()
     };
 
     const els = {
@@ -1093,7 +1110,7 @@
     };
 
     let known = new Set(JSON.parse(localStorage.getItem("hsk-known-v1") || "[]"));
-    let state = { deck: "hsk1", cards: [], index: 0, flipped: false, englishFirst: false, shuffled: false };
+    let state = { deck: "phrases", cards: [], index: 0, flipped: false, englishFirst: false, shuffled: true };
     let toastTimer;
 
     const cardKey = card => `${card.type}:${card.level}:${card.hanzi}:${card.pinyin}`;
@@ -1132,7 +1149,6 @@
       els.prev.disabled = state.index === 0;
       els.next.disabled = state.index === state.cards.length - 1;
       document.querySelectorAll(".deck-button").forEach(button => button.classList.toggle("active", button.dataset.deck === state.deck));
-      history.replaceState(null, "", `#${state.deck}/${state.index + 1}`);
     }
 
     function chooseDeck(deck, requestedIndex = 0) {
@@ -1140,7 +1156,7 @@
       state.cards = DECKS[deck]();
       state.index = Math.min(Math.max(0, requestedIndex), state.cards.length - 1);
       state.flipped = false;
-      state.shuffled = false;
+      state.shuffled = true;
       render();
     }
 
@@ -1175,10 +1191,8 @@
     }
 
     function shuffleDeck() {
-      for (let i = state.cards.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
-      }
+      state.cards = randomize(state.cards);
+      deckOrders[state.deck] = state.cards.slice();
       state.index = 0;
       state.flipped = false;
       state.shuffled = true;
@@ -1260,8 +1274,8 @@
       resetDrag();
     });
 
-    const hashMatch = location.hash.match(/^#(phrases|hsk1|hsk2|all)\/(\d+)$/);
-    chooseDeck(hashMatch?.[1] || "hsk1", hashMatch ? Number(hashMatch[2]) - 1 : 0);
+    if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
+    chooseDeck("phrases");
   </script>
 </body>
 </html>
