@@ -336,6 +336,44 @@
       line-height: 1.35;
       text-wrap: balance;
     }
+    .study-card.word-card .answer { width: min(680px, 100%); }
+    .study-card.word-card .answer-hanzi { font-size: clamp(36px, 5.6vw, 64px); }
+    .study-card.word-card .pinyin { margin-top: 8px; font-size: clamp(18px, 2.2vw, 24px); }
+    .study-card.word-card .meaning { margin-top: 10px; padding-top: 10px; font-size: clamp(17px, 2vw, 22px); }
+    .example {
+      width: min(650px, 100%);
+      margin: 16px auto 0;
+      padding: 13px 18px 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--blue-soft);
+      text-align: left;
+    }
+    .example[hidden] { display: none; }
+    .example-label {
+      margin-bottom: 6px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 820;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .example-hanzi {
+      color: var(--strong);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      font-size: clamp(19px, 2.4vw, 25px);
+      font-weight: 680;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+    .example-hanzi mark {
+      padding: 0 .12em;
+      border-radius: .22em;
+      background: var(--orange-soft);
+      color: inherit;
+    }
+    .example-pinyin { margin-top: 4px; color: var(--blue); font-size: clamp(14px, 1.7vw, 17px); font-weight: 640; line-height: 1.35; }
+    .example-english { margin-top: 4px; color: var(--text); font-size: clamp(14px, 1.7vw, 17px); font-weight: 560; line-height: 1.35; }
     .hint { color: var(--muted); font-size: 14px; font-weight: 680; letter-spacing: .03em; }
     .key {
       display: inline-grid;
@@ -471,6 +509,7 @@
     :root[data-theme="dark"] body.phrases .eyebrow,
     :root[data-theme="dark"] body.phrases .pinyin { color: var(--orange); }
     :root[data-theme="dark"] .key { background: #071f33; }
+    :root[data-theme="dark"] .example-hanzi mark { background: rgba(255, 203, 139, .18); color: #ffe1b5; }
     :root[data-theme="dark"] .known-button.active { color: var(--green); border-color: #5d784d; }
     :root[data-theme="dark"] dialog { background: #0b2942; box-shadow: 0 28px 90px rgba(0, 7, 14, .58); }
     :root[data-theme="dark"] dialog::backdrop { background: rgba(0, 7, 14, .62); }
@@ -562,6 +601,20 @@
       .answer-hanzi.phrase { font-size: clamp(28px, 8vh, 44px); }
       .pinyin { margin-top: 7px; font-size: clamp(17px, 4.8vh, 22px); }
       .meaning { margin-top: 10px; padding-top: 9px; font-size: clamp(17px, 4.8vh, 22px); }
+      .study-card.word-card .answer {
+        display: grid;
+        grid-template: auto auto auto / minmax(150px, .8fr) minmax(250px, 1.4fr);
+        grid-template-areas: "hanzi example" "pinyin example" "meaning example";
+        align-items: center;
+        column-gap: 22px;
+      }
+      .study-card.word-card .answer-hanzi { grid-area: hanzi; font-size: clamp(32px, 9vh, 48px); }
+      .study-card.word-card .pinyin { grid-area: pinyin; margin-top: 3px; font-size: 17px; }
+      .study-card.word-card .meaning { grid-area: meaning; margin-top: 5px; padding-top: 5px; font-size: 16px; }
+      .study-card.word-card .example { grid-area: example; margin: 0; padding: 9px 13px; }
+      .example-label { margin-bottom: 3px; font-size: 9px; }
+      .example-hanzi { font-size: 18px; }
+      .example-pinyin, .example-english { margin-top: 2px; font-size: 13px; }
       .bottombar { min-height: 52px; padding-top: 4px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
       .nav-button { width: 42px; height: 42px; }
       .known-button { min-height: 40px; }
@@ -643,6 +696,12 @@
               <div class="answer-hanzi phrase" id="answerHanzi" lang="zh-Hans">你好！</div>
               <div class="pinyin" id="answerPinyin" lang="zh-Latn-pinyin">nǐ hǎo!</div>
               <div class="meaning" id="answerMeaning">hello!</div>
+              <div class="example" id="exampleBlock" hidden>
+                <div class="example-label">例句 · Example</div>
+                <div class="example-hanzi" id="exampleHanzi" lang="zh-Hans"></div>
+                <div class="example-pinyin" id="examplePinyin" lang="zh-Latn-pinyin"></div>
+                <div class="example-english" id="exampleEnglish"></div>
+              </div>
             </div>
             <div class="face-bottom">
               <span class="hint"><span class="desktop-hint">tap to hide</span><span class="touch-only">Tap to flip · Swipe ← →</span></span>
@@ -683,7 +742,7 @@
         <span>T</span><span>light / dark theme</span>
       </div>
       <p class="source-note">
-        Classic HSK 2.0 vocabulary: 150 words at HSK 1 + 150 additions at HSK 2. The Everyday deck adds 128 HSK-aligned phrases across 16 practical topics. Inspired by pi’s Day Owl and Night Owl palettes and the learning style of
+        Classic HSK 2.0 vocabulary: 150 words at HSK 1 + 150 additions at HSK 2, each with a concise example sentence. The Everyday deck adds 128 HSK-aligned phrases across 16 practical topics. Inspired by pi’s Day Owl and Night Owl palettes and the learning style of
         <a href="https://youtu.be/Gql5mU0OKB8" target="_blank" rel="noreferrer">Conversational Chinese</a>,
         <a href="https://www.youtube.com/@EverydayChinese" target="_blank" rel="noreferrer">Everyday Chinese</a>, and
         <a href="https://coffeebreaklanguages.com/coffeebreakchinese/" target="_blank" rel="noreferrer">Coffee Break Chinese</a>.
@@ -1145,6 +1204,147 @@
 左边|zuǒ bian|left
 `, 2);
 
+    const CUSTOM_EXAMPLES = {
+      "爱": ["我爱我的家。", "wǒ ài wǒ de jiā.", "I love my family."],
+      "杯子": ["这个杯子很漂亮。", "zhè ge bēi zi hěn piào liang.", "This cup is beautiful."],
+      "本": ["我有三本书。", "wǒ yǒu sān běn shū.", "I have three books."],
+      "大": ["这个房间很大。", "zhè ge fáng jiān hěn dà.", "This room is big."],
+      "电脑": ["我的电脑在桌子上。", "wǒ de diàn nǎo zài zhuō zi shàng.", "My computer is on the table."],
+      "东西": ["我想买一些东西。", "wǒ xiǎng mǎi yì xiē dōng xi.", "I want to buy some things."],
+      "读": ["我每天读书。", "wǒ měi tiān dú shū.", "I read every day."],
+      "儿子": ["他儿子五岁了。", "tā ér zi wǔ suì le.", "His son is five years old."],
+      "二": ["今天是二号。", "jīn tiān shì èr hào.", "Today is the second."],
+      "饭馆": ["我们去饭馆吃饭吧。", "wǒ men qù fàn guǎn chī fàn ba.", "Let’s eat at a restaurant."],
+      "分钟": ["我每天学习三十分钟。", "wǒ měi tiān xué xí sān shí fēn zhōng.", "I study for thirty minutes every day."],
+      "狗": ["我的狗很小。", "wǒ de gǒu hěn xiǎo.", "My dog is small."],
+      "和": ["我喜欢茶和咖啡。", "wǒ xǐ huan chá hé kā fēi.", "I like tea and coffee."],
+      "后面": ["商店在学校后面。", "shāng diàn zài xué xiào hòu mian.", "The shop is behind the school."],
+      "九": ["我九点上班。", "wǒ jiǔ diǎn shàng bān.", "I start work at nine."],
+      "看见": ["我看见老师了。", "wǒ kàn jiàn lǎo shī le.", "I saw the teacher."],
+      "零": ["现在是八点零五分。", "xiàn zài shì bā diǎn líng wǔ fēn.", "It is 8:05 now."],
+      "呢": ["我很好，你呢？", "wǒ hěn hǎo, nǐ ne?", "I’m well. How about you?"],
+      "年": ["我在北京住了两年。", "wǒ zài Běi jīng zhù le liǎng nián.", "I lived in Beijing for two years."],
+      "苹果": ["我买了三个苹果。", "wǒ mǎi le sān ge píng guǒ.", "I bought three apples."],
+      "谁": ["他是谁？", "tā shì shéi?", "Who is he?"],
+      "水果": ["我每天吃水果。", "wǒ měi tiān chī shuǐ guǒ.", "I eat fruit every day."],
+      "睡觉": ["我晚上十点睡觉。", "wǒ wǎn shang shí diǎn shuì jiào.", "I go to sleep at ten."],
+      "说话": ["老师正在说话。", "lǎo shī zhèng zài shuō huà.", "The teacher is speaking."],
+      "同学": ["她是我的同学。", "tā shì wǒ de tóng xué.", "She is my classmate."],
+      "喂": ["喂，你好！", "wèi, nǐ hǎo!", "Hello?"],
+      "先生": ["王先生是医生。", "Wáng xiān sheng shì yī shēng.", "Mr. Wang is a doctor."],
+      "小姐": ["那个小姐是谁？", "nà ge xiǎo jie shì shéi?", "Who is that young woman?"],
+      "些": ["我买了一些苹果。", "wǒ mǎi le yì xiē píng guǒ.", "I bought some apples."],
+      "开": ["请开门。", "qǐng kāi mén.", "Please open the door."],
+      "没": ["我没有钱。", "wǒ méi yǒu qián.", "I don’t have money."],
+      "日": ["今天是五月八日。", "jīn tiān shì wǔ yuè bā rì.", "Today is May 8th."],
+      "少": ["商店里的人很少。", "shāng diàn lǐ de rén hěn shǎo.", "There are few people in the shop."],
+      "上": ["书在桌子上。", "shū zài zhuō zi shàng.", "The book is on the table."],
+      "下": ["猫在桌子下。", "māo zài zhuō zi xià.", "The cat is under the table."],
+      "能": ["你能帮助我吗？", "nǐ néng bāng zhù wǒ ma?", "Can you help me?"],
+      "小": ["我的猫很小。", "wǒ de māo hěn xiǎo.", "My cat is small."],
+      "一": ["我有一个姐姐。", "wǒ yǒu yí ge jiě jie.", "I have one older sister."],
+      "不": ["我不是老师。", "wǒ bú shì lǎo shī.", "I am not a teacher."],
+      "个": ["我有一个朋友。", "wǒ yǒu yí ge péng you.", "I have one friend."],
+      "好": ["今天天气很好。", "jīn tiān tiān qì hěn hǎo.", "The weather is nice today."],
+      "在": ["我在家。", "wǒ zài jiā.", "I am at home."],
+      "字": ["这个字怎么写？", "zhè ge zì zěn me xiě?", "How do you write this character?"],
+
+      "白": ["我喜欢白色的衣服。", "wǒ xǐ huan bái sè de yī fu.", "I like white clothes."],
+      "百": ["这个手机五百元。", "zhè ge shǒu jī wǔ bǎi yuán.", "This phone costs five hundred yuan."],
+      "报纸": ["爸爸每天读报纸。", "bà ba měi tiān dú bào zhǐ.", "Dad reads the newspaper every day."],
+      "别": ["别走！", "bié zǒu!", "Don’t leave!"],
+      "2|长|cháng": ["前面的路很长。", "qián mian de lù hěn cháng.", "The road ahead is long."],
+      "2|长|zhǎng": ["弟弟长高了。", "dì di zhǎng gāo le.", "My younger brother has grown taller."],
+      "唱歌": ["她喜欢唱歌。", "tā xǐ huan chàng gē.", "She likes singing."],
+      "穿": ["他穿着一件新衣服。", "tā chuān zhe yí jiàn xīn yī fu.", "He is wearing new clothes."],
+      "船": ["我们坐船去旅游。", "wǒ men zuò chuán qù lǚ yóu.", "We are traveling by boat."],
+      "从": ["我从北京来。", "wǒ cóng Běi jīng lái.", "I come from Beijing."],
+      "错": ["这个字写错了。", "zhè ge zì xiě cuò le.", "This character was written incorrectly."],
+      "大家": ["大家都来了。", "dà jiā dōu lái le.", "Everyone has arrived."],
+      "但是": ["我很累，但是还要工作。", "wǒ hěn lèi, dàn shì hái yào gōng zuò.", "I’m tired, but I still have to work."],
+      "弟弟": ["我弟弟是学生。", "wǒ dì di shì xué sheng.", "My younger brother is a student."],
+      "第一": ["这是我的第一本汉语书。", "zhè shì wǒ de dì yī běn Hàn yǔ shū.", "This is my first Chinese book."],
+      "房间": ["我的房间很小。", "wǒ de fáng jiān hěn xiǎo.", "My room is small."],
+      "非常": ["今天非常热。", "jīn tiān fēi cháng rè.", "It is extremely hot today."],
+      "服务员": ["服务员，请给我一杯水。", "fú wù yuán, qǐng gěi wǒ yì bēi shuǐ.", "Server, please give me a glass of water."],
+      "告诉": ["请告诉我你的名字。", "qǐng gào su wǒ nǐ de míng zi.", "Please tell me your name."],
+      "公斤": ["这个西瓜五公斤。", "zhè ge xī guā wǔ gōng jīn.", "This watermelon weighs five kilograms."],
+      "2|还|hái": ["他还在工作。", "tā hái zài gōng zuò.", "He is still working."],
+      "2|还|huán": ["我明天还你钱。", "wǒ míng tiān huán nǐ qián.", "I’ll return your money tomorrow."],
+      "孩子": ["那个孩子在教室里。", "nà ge hái zi zài jiào shì lǐ.", "That child is in the classroom."],
+      "黑": ["他喜欢穿黑色的衣服。", "tā xǐ huan chuān hēi sè de yī fu.", "He likes wearing black clothes."],
+      "红": ["我喜欢红色。", "wǒ xǐ huan hóng sè.", "I like red."],
+      "回答": ["请回答这个问题。", "qǐng huí dá zhè ge wèn tí.", "Please answer this question."],
+      "鸡蛋": ["我早上吃两个鸡蛋。", "wǒ zǎo shang chī liǎng ge jī dàn.", "I eat two eggs in the morning."],
+      "介绍": ["我来介绍一下我的朋友。", "wǒ lái jiè shào yí xià wǒ de péng you.", "Let me introduce my friend."],
+      "进": ["请进！", "qǐng jìn!", "Please come in!"],
+      "就": ["我吃完饭就睡觉。", "wǒ chī wán fàn jiù shuì jiào.", "I go to sleep right after eating."],
+      "咖啡": ["我每天早上喝咖啡。", "wǒ měi tiān zǎo shang hē kā fēi.", "I drink coffee every morning."],
+      "课": ["我们今天有汉语课。", "wǒ men jīn tiān yǒu Hàn yǔ kè.", "We have Chinese class today."],
+      "路": ["前面的路很长。", "qián mian de lù hěn cháng.", "The road ahead is long."],
+      "卖": ["商店卖水果。", "shāng diàn mài shuǐ guǒ.", "The shop sells fruit."],
+      "慢": ["请说慢一点儿。", "qǐng shuō màn yì diǎnr.", "Please speak a little more slowly."],
+      "忙": ["我今天很忙。", "wǒ jīn tiān hěn máng.", "I’m very busy today."],
+      "妹妹": ["我妹妹喜欢跳舞。", "wǒ mèi mei xǐ huan tiào wǔ.", "My younger sister likes dancing."],
+      "门": ["请开门。", "qǐng kāi mén.", "Please open the door."],
+      "男人": ["那个男人是王先生。", "nà ge nán rén shì Wáng xiān sheng.", "That man is Mr. Wang."],
+      "您": ["您好，请坐。", "nín hǎo, qǐng zuò.", "Hello, please sit down."],
+      "牛奶": ["孩子喜欢喝牛奶。", "hái zi xǐ huan hē niú nǎi.", "The child likes drinking milk."],
+      "女人": ["那个女人是医生。", "nà ge nǚ rén shì yī shēng.", "That woman is a doctor."],
+      "妻子": ["她是我的妻子。", "tā shì wǒ de qī zi.", "She is my wife."],
+      "千": ["这个手机三千元。", "zhè ge shǒu jī sān qiān yuán.", "This phone costs three thousand yuan."],
+      "去年": ["去年我住在北京。", "qù nián wǒ zhù zài Běi jīng.", "I lived in Beijing last year."],
+      "让": ["让我来帮助你。", "ràng wǒ lái bāng zhù nǐ.", "Let me help you."],
+      "时间": ["你有时间吗？", "nǐ yǒu shí jiān ma?", "Do you have time?"],
+      "事情": ["我有很多事情要做。", "wǒ yǒu hěn duō shì qing yào zuò.", "I have many things to do."],
+      "手表": ["这个手表多少钱？", "zhè ge shǒu biǎo duō shao qián?", "How much is this watch?"],
+      "手机": ["我的手机在桌子上。", "wǒ de shǒu jī zài zhuō zi shàng.", "My phone is on the table."],
+      "送": ["我送你一本书。", "wǒ sòng nǐ yì běn shū.", "I’m giving you a book."],
+      "所以": ["我累了，所以想休息。", "wǒ lèi le, suǒ yǐ xiǎng xiū xi.", "I’m tired, so I want to rest."],
+      "它": ["我有一只猫，它很小。", "wǒ yǒu yì zhī māo, tā hěn xiǎo.", "I have a cat; it is small."],
+      "题": ["这个题我不会做。", "zhè ge tí wǒ bú huì zuò.", "I don’t know how to do this question."],
+      "完": ["我看完电影了。", "wǒ kàn wán diàn yǐng le.", "I finished watching the movie."],
+      "玩": ["孩子们在外面玩。", "hái zi men zài wài mian wán.", "The children are playing outside."],
+      "为": ["我为你准备了咖啡。", "wǒ wèi nǐ zhǔn bèi le kā fēi.", "I prepared coffee for you."],
+      "问": ["我想问你一个问题。", "wǒ xiǎng wèn nǐ yí ge wèn tí.", "I want to ask you a question."],
+      "问题": ["我有一个问题。", "wǒ yǒu yí ge wèn tí.", "I have a question."],
+      "西瓜": ["这个西瓜很大。", "zhè ge xī guā hěn dà.", "This watermelon is big."],
+      "希望": ["我希望明天是晴天。", "wǒ xī wàng míng tiān shì qíng tiān.", "I hope it is sunny tomorrow."],
+      "向": ["请向前走。", "qǐng xiàng qián zǒu.", "Please walk forward."],
+      "笑": ["她笑了。", "tā xiào le.", "She smiled."],
+      "新": ["这是我的新手机。", "zhè shì wǒ de xīn shǒu jī.", "This is my new phone."],
+      "颜色": ["你喜欢什么颜色？", "nǐ xǐ huan shén me yán sè?", "What color do you like?"],
+      "眼睛": ["她的眼睛很漂亮。", "tā de yǎn jing hěn piào liang.", "Her eyes are beautiful."],
+      "也": ["我也喜欢喝茶。", "wǒ yě xǐ huan hē chá.", "I also like drinking tea."],
+      "已经": ["我已经到学校了。", "wǒ yǐ jīng dào xué xiào le.", "I have already arrived at school."],
+      "阴": ["今天是阴天。", "jīn tiān shì yīn tiān.", "It is cloudy today."],
+      "因为": ["因为下雨，所以我不去。", "yīn wèi xià yǔ, suǒ yǐ wǒ bú qù.", "Because it is raining, I’m not going."],
+      "右边": ["商店在学校右边。", "shāng diàn zài xué xiào yòu bian.", "The shop is to the right of the school."],
+      "丈夫": ["他是我的丈夫。", "tā shì wǒ de zhàng fu.", "He is my husband."],
+      "着": ["门开着。", "mén kāi zhe.", "The door is open."],
+      "真": ["这个电影真好看。", "zhè ge diàn yǐng zhēn hǎo kàn.", "This movie is really good."],
+      "知道": ["我知道他的名字。", "wǒ zhī dào tā de míng zi.", "I know his name."],
+      "自行车": ["我有自行车。", "wǒ yǒu zì xíng chē.", "I have a bicycle."],
+      "走": ["我每天走路去学校。", "wǒ měi tiān zǒu lù qù xué xiào.", "I walk to school every day."],
+      "左边": ["医院在商店左边。", "yī yuàn zài shāng diàn zuǒ bian.", "The hospital is to the left of the shop."],
+      "出": ["他出去了。", "tā chū qù le.", "He went out."],
+      "2|得|de": ["他跑得很快。", "tā pǎo de hěn kuài.", "He runs very fast."],
+      "2|得|děi": ["我得去医院。", "wǒ děi qù yī yuàn.", "I have to go to the hospital."],
+      "快": ["他跑得很快。", "tā pǎo de hěn kuài.", "He runs very fast."],
+      "洗": ["我在洗衣服。", "wǒ zài xǐ yī fu.", "I am washing clothes."],
+      "准备": ["我在准备考试。", "wǒ zài zhǔn bèi kǎo shì.", "I am preparing for the exam."],
+      "再": ["请再说一次。", "qǐng zài shuō yí cì.", "Please say it again."]
+    };
+
+    const withExample = card => {
+      const custom = CUSTOM_EXAMPLES[`${card.level}|${card.hanzi}|${card.pinyin}`] || CUSTOM_EXAMPLES[card.hanzi];
+      const phrase = PHRASES
+        .filter(item => item.hanzi.includes(card.hanzi))
+        .sort((a, b) => a.hanzi.length - b.hanzi.length)[0];
+      const source = custom ? { hanzi: custom[0], pinyin: custom[1], english: custom[2] } : phrase;
+      return { ...card, example: source || null };
+    };
+
     const randomize = cards => {
       const copy = cards.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1157,9 +1357,9 @@
     // Each deck gets a fresh random order on every page load.
     const deckOrders = {
       phrases: randomize(PHRASES),
-      hsk1: randomize(HSK1),
-      hsk2: randomize(HSK2),
-      all: randomize([...HSK1, ...HSK2])
+      hsk1: randomize(HSK1.map(withExample)),
+      hsk2: randomize(HSK2.map(withExample)),
+      all: randomize([...HSK1, ...HSK2].map(withExample))
     };
 
     const DECKS = {
@@ -1175,6 +1375,8 @@
       frontChapter: document.querySelector("#frontChapter"), backChapter: document.querySelector("#backChapter"),
       answerHanzi: document.querySelector("#answerHanzi"),
       answerPinyin: document.querySelector("#answerPinyin"), answerMeaning: document.querySelector("#answerMeaning"),
+      exampleBlock: document.querySelector("#exampleBlock"), exampleHanzi: document.querySelector("#exampleHanzi"),
+      examplePinyin: document.querySelector("#examplePinyin"), exampleEnglish: document.querySelector("#exampleEnglish"),
       directionLabel: document.querySelector("#directionLabel"), counter: document.querySelector("#counter"),
       mastery: document.querySelector("#mastery"), progress: document.querySelector("#progressFill"),
       known: document.querySelector("#knownButton"), prev: document.querySelector("#prevButton"),
@@ -1194,6 +1396,25 @@
     const labelFor = card => card.type === "phrase" ? "Everyday phrase" : `HSK ${card.level}`;
     const deckName = key => ({ phrases: "Everyday", hsk1: "HSK 1", hsk2: "HSK 2 additions", all: "HSK 1–2" })[key];
 
+    function renderExample(card) {
+      const example = card.example;
+      els.exampleBlock.hidden = !example;
+      if (!example) return;
+
+      const index = example.hanzi.indexOf(card.hanzi);
+      els.exampleHanzi.replaceChildren();
+      if (index < 0) {
+        els.exampleHanzi.textContent = example.hanzi;
+      } else {
+        els.exampleHanzi.append(document.createTextNode(example.hanzi.slice(0, index)));
+        const mark = document.createElement("mark");
+        mark.textContent = card.hanzi;
+        els.exampleHanzi.append(mark, document.createTextNode(example.hanzi.slice(index + card.hanzi.length)));
+      }
+      els.examplePinyin.textContent = example.pinyin;
+      els.exampleEnglish.textContent = example.english;
+    }
+
     function render() {
       const card = state.cards[state.index];
       const label = labelFor(card);
@@ -1201,11 +1422,12 @@
       const isKnown = known.has(cardKey(card));
 
       document.body.classList.toggle("phrases", phrase);
+      els.card.classList.toggle("word-card", !phrase);
       els.card.classList.toggle("flipped", state.flipped);
       els.frontLevel.textContent = label;
       els.backLevel.textContent = label;
       els.frontChapter.textContent = phrase ? card.topic : `word ${state.index + 1}`;
-      els.backChapter.textContent = phrase ? card.topic : "answer";
+      els.backChapter.textContent = phrase ? card.topic : "meaning · example";
       els.prompt.textContent = state.englishFirst ? card.english : card.hanzi;
       els.prompt.lang = state.englishFirst ? "en" : "zh-Hans";
       els.prompt.className = `prompt${phrase && !state.englishFirst ? " phrase" : ""}${state.englishFirst ? " english" : ""}`;
@@ -1213,6 +1435,7 @@
       els.answerHanzi.className = `answer-hanzi${phrase ? " phrase" : ""}`;
       els.answerPinyin.textContent = card.pinyin;
       els.answerMeaning.textContent = card.english;
+      renderExample(card);
       els.directionLabel.textContent = state.englishFirst ? "EN → 中" : "中 → EN";
       els.direction.classList.toggle("active", state.englishFirst);
       els.shuffle.classList.toggle("active", state.shuffled);
@@ -1312,7 +1535,11 @@
     document.querySelectorAll(".deck-button").forEach(button => button.addEventListener("click", () => chooseDeck(button.dataset.deck)));
     els.card.addEventListener("click", () => { if (!suppressCardClick) flip(); });
     els.card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); }
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.stopPropagation();
+        flip();
+      }
     });
     els.prev.addEventListener("click", () => move(-1));
     els.next.addEventListener("click", () => move(1));
@@ -1327,7 +1554,8 @@
 
     document.addEventListener("keydown", event => {
       if (document.querySelector("dialog[open]") || event.target.matches("button, a")) return;
-      if (event.key === "ArrowRight") move(1);
+      if (event.key === " ") { event.preventDefault(); flip(); }
+      else if (event.key === "ArrowRight") move(1);
       else if (event.key === "ArrowLeft") move(-1);
       else if (event.key.toLowerCase() === "k") toggleKnown();
       else if (event.key.toLowerCase() === "s") shuffleDeck();
