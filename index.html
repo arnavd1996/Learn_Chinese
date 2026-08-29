@@ -343,22 +343,14 @@
     .study-card.word-card .meaning { margin-top: 8px; padding-top: 8px; font-size: clamp(17px, 2vw, 22px); }
     .example {
       width: min(650px, 100%);
-      margin: 10px auto 0;
-      padding: 10px 16px 11px;
+      margin: 10px auto 14px;
+      padding: 12px 16px 13px;
       border: 1px solid var(--line);
       border-radius: 15px;
       background: var(--blue-soft);
       text-align: center;
     }
     .example[hidden] { display: none; }
-    .example-label {
-      margin-bottom: 4px;
-      color: var(--blue);
-      font-size: 11px;
-      font-weight: 820;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-    }
     .example-hanzi {
       color: var(--strong);
       font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
@@ -613,8 +605,7 @@
       .study-card.word-card .answer-hanzi { grid-area: hanzi; font-size: clamp(32px, 9vh, 48px); }
       .study-card.word-card .pinyin { grid-area: pinyin; margin-top: 3px; font-size: 17px; }
       .study-card.word-card .meaning { grid-area: meaning; margin-top: 5px; padding-top: 5px; font-size: 16px; }
-      .study-card.word-card .example { grid-area: example; margin: 0; padding: 9px 13px; }
-      .example-label { margin-bottom: 3px; font-size: 9px; }
+      .study-card.word-card .example { grid-area: example; margin: 0; padding: 11px 13px; }
       .example-hanzi { font-size: 18px; }
       .example-pinyin, .example-english { margin-top: 2px; font-size: 13px; }
       .bottombar { min-height: 52px; padding-top: 4px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
@@ -699,7 +690,6 @@
               <div class="pinyin" id="answerPinyin" lang="zh-Latn-pinyin">nǐ hǎo!</div>
               <div class="meaning" id="answerMeaning">hello!</div>
               <div class="example" id="exampleBlock" hidden>
-                <div class="example-label">例句 · Example</div>
                 <div class="example-hanzi" id="exampleHanzi" lang="zh-Hans"></div>
                 <div class="example-pinyin" id="examplePinyin" lang="zh-Latn-pinyin"></div>
                 <div class="example-english" id="exampleEnglish"></div>
