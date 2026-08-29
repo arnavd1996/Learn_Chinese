@@ -336,22 +336,23 @@
       line-height: 1.35;
       text-wrap: balance;
     }
+    .study-card.word-card .face.back { padding: clamp(18px, 3vw, 34px); }
     .study-card.word-card .answer { width: min(680px, 100%); }
     .study-card.word-card .answer-hanzi { font-size: clamp(36px, 5.6vw, 64px); }
-    .study-card.word-card .pinyin { margin-top: 8px; font-size: clamp(18px, 2.2vw, 24px); }
-    .study-card.word-card .meaning { margin-top: 10px; padding-top: 10px; font-size: clamp(17px, 2vw, 22px); }
+    .study-card.word-card .pinyin { margin-top: 6px; font-size: clamp(18px, 2.2vw, 24px); }
+    .study-card.word-card .meaning { margin-top: 8px; padding-top: 8px; font-size: clamp(17px, 2vw, 22px); }
     .example {
       width: min(650px, 100%);
-      margin: 16px auto 0;
-      padding: 13px 18px 14px;
+      margin: 10px auto 0;
+      padding: 10px 16px 11px;
       border: 1px solid var(--line);
       border-radius: 15px;
       background: var(--blue-soft);
-      text-align: left;
+      text-align: center;
     }
     .example[hidden] { display: none; }
     .example-label {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: var(--blue);
       font-size: 11px;
       font-weight: 820;
@@ -361,7 +362,7 @@
     .example-hanzi {
       color: var(--strong);
       font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-      font-size: clamp(19px, 2.4vw, 25px);
+      font-size: clamp(18px, 2.2vw, 22px);
       font-weight: 680;
       line-height: 1.35;
       text-wrap: balance;
@@ -372,8 +373,8 @@
       background: var(--orange-soft);
       color: inherit;
     }
-    .example-pinyin { margin-top: 4px; color: var(--blue); font-size: clamp(14px, 1.7vw, 17px); font-weight: 640; line-height: 1.35; }
-    .example-english { margin-top: 4px; color: var(--text); font-size: clamp(14px, 1.7vw, 17px); font-weight: 560; line-height: 1.35; }
+    .example-pinyin { margin-top: 3px; color: var(--blue); font-size: clamp(13px, 1.6vw, 16px); font-weight: 640; line-height: 1.3; }
+    .example-english { margin-top: 3px; color: var(--text); font-size: clamp(13px, 1.6vw, 16px); font-weight: 560; line-height: 1.3; }
     .hint { color: var(--muted); font-size: 14px; font-weight: 680; letter-spacing: .03em; }
     .key {
       display: inline-grid;
@@ -592,6 +593,7 @@
       main { padding-top: 7px; padding-bottom: 7px; }
       .study-card { width: 100%; height: 100%; min-height: 0; }
       .face { padding: 14px 26px; }
+      .study-card.word-card .face.back { padding: 14px 26px; }
       .face-bottom { display: none; }
       .eyebrow, .chapter { font-size: 12px; }
       .prompt { font-size: clamp(48px, 13vh, 76px); }
